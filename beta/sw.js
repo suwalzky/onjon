@@ -1,6 +1,6 @@
 /*! © 2026 suwalzky. Wszelkie prawa zastrzeżone. All rights reserved. */
-const V='onjon-beta-2ff977b6';const MINE=k=>k.startsWith('onjon-beta-');
-const CORE=["./","./assets/builder-4BBotbpy.js","./assets/builder-K443DVab.css","./assets/bundler-BOv17hp2.js","./assets/decks-pnuUWp6Y.js","./assets/index-BbDCvYaQ.js","./assets/index-C1EGqCmG.css","./assets/ui-C8BW4cDI.css","./assets/ui-IP0bZzOn.js","./manifest.webmanifest","./icon-192.png","./icon-512.png","./favicon-32.png"];
+const V='onjon-beta-8e66ecec';const MINE=k=>k.startsWith('onjon-beta-');
+const CORE=["./","./assets/builder-BFO-BcCV.js","./assets/builder-K443DVab.css","./assets/bundler-BOv17hp2.js","./assets/decks-CJJ570m-.js","./assets/index-Dj7j9Ehd.js","./assets/index-doQ3Mt7L.css","./assets/ui-C8BW4cDI.css","./assets/ui-DFsvCBZ1.js","./manifest.webmanifest","./icon-192.png","./icon-512.png","./favicon-32.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>MINE(k)&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
