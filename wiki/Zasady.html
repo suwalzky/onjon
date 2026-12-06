@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zasady gry · Wiki Onjona</title>
+<meta name="description" content="Onjon – baśniowa gra karciana w przeglądarce. Zasady, frakcje, wszystkie karty i ich działanie.">
+<meta name="theme-color" content="#121a12">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
+<link rel="preload" href="fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Alegreya;font-weight:700;font-display:swap;src:url(fonts/alegreya-700.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-400.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-700.woff2) format('woff2')}
+:root{--bg:#121a12;--bg2:#1b261a;--parch:#f4ecd8;--parch2:#ead9b4;--ink:#2a2116;--soft:#6b5a42;--gold:#e0a93c;--gold-d:#a8741c;--line:#d9c7a3;--light:#f2e4bd;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--light);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--gold);color:#1b1408;padding:8px 14px;border-radius:8px}
+.hero{display:grid;place-items:center;text-align:center;min-height:180px;background:linear-gradient(180deg,rgb(18 26 18/.15),var(--bg) 96%),url(img/plate.webp) center/cover;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero a{display:block}
+.hero img{width:min(340px,68vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 4px 8px rgb(0 0 0/.5))}
+.hero p{margin:6px 0 0;font:700 18px/1.3 Alegreya,Georgia,serif;font-style:italic;text-shadow:0 2px 6px #000}
+.play{display:inline-block;margin-top:12px;font:700 16px Nunito,sans-serif;color:#1b1408;background:var(--gold);border-radius:22px;padding:9px 22px;text-decoration:none;box-shadow:0 3px 0 var(--gold-d)}
+.play:focus-visible,nav a:focus-visible{outline:3px solid var(--light);outline-offset:2px}
+.wrap{display:grid;gap:20px;max-width:1240px;margin:0 auto;padding-block:8px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));grid-template-columns:minmax(0,1fr)}
+@media(min-width:920px){.wrap{grid-template-columns:220px minmax(0,1fr)}}
+nav{align-self:start;display:flex;flex-wrap:wrap;gap:8px}
+@media(min-width:920px){nav{flex-direction:column;position:sticky;top:16px}}
+nav a{font:700 15px Nunito,sans-serif;text-decoration:none;color:var(--light);background:var(--bg2);border:1px solid #33452f;border-radius:22px;padding:9px 16px;min-height:44px;display:flex;align-items:center}
+nav a:hover{border-color:var(--gold)}
+nav a[aria-current]{background:var(--gold);border-color:var(--gold);color:#1b1408}
+article{background:var(--parch);color:var(--ink);border-radius:14px;padding:clamp(18px,3vw,36px);box-shadow:0 0 0 2px #5a4326,0 10px 30px rgb(0 0 0/.45);background-image:radial-gradient(ellipse at 20% 0%,rgb(255 255 255/.5),transparent 55%),radial-gradient(ellipse at 100% 100%,rgb(168 116 28/.12),transparent 60%)}
+article h1{font:700 clamp(30px,5vw,42px)/1.1 Alegreya,Georgia,serif;margin:0 0 14px;color:#3b2a12;text-wrap:balance}
+article h2{font:700 26px/1.15 Alegreya,Georgia,serif;color:var(--gold-d);margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);scroll-margin-top:12px}
+article h3{font:700 21px/1.2 Alegreya,Georgia,serif;color:#3b2a12;margin:22px 0 8px}
+article p,article li{max-width:75ch}
+article a{color:#7a4f0c;font-weight:700;text-decoration-color:var(--gold);text-underline-offset:3px}
+article strong{color:#3b2a12}
+article code{background:var(--parch2);padding:.1em .35em;border-radius:5px;font-size:88%}
+.lead{float:right;width:min(220px,40%);height:auto;margin:0 0 12px 18px;border-radius:12px;box-shadow:0 0 0 2px #5a4326,0 6px 16px rgb(0 0 0/.3);background:var(--parch2)}
+.tbl{overflow-x:auto;margin:0 0 18px;border-radius:10px;box-shadow:0 0 0 1px var(--line);clear:both}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th{background:#3b2a12;color:var(--light);font:700 14px Nunito,sans-serif;text-align:left;padding:8px 12px;white-space:nowrap}
+td{padding:7px 12px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:rgb(234 217 180/.45)}
+td:last-child{min-width:240px}
+table.cards td:first-child{width:91px;padding:6px}
+table.cards img{display:block;width:75px;height:auto;filter:drop-shadow(0 2px 3px rgb(0 0 0/.3))}
+/* Phone: each card is a tile – its picture beside the name, the facts and what it does under it. */
+@media(max-width:700px){
+.tbl:has(table.cards){overflow:visible;box-shadow:none}
+table.cards,table.cards tbody{display:block}
+table.cards thead{display:none}
+table.cards tr{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:12px;padding:10px;margin-bottom:10px;border-radius:10px;background:rgb(234 217 180/.45);box-shadow:0 0 0 1px var(--line)}
+table.cards td{display:block;border:0;padding:1px 0;min-width:0}
+table.cards td:first-child{grid-row:span 9;width:auto;padding:0}
+table.cards td:not(:first-child):not(:nth-child(2))::before{content:attr(data-label) ': ';font-weight:700;color:var(--soft)}
+table.cards td:nth-child(2){font-size:16px}
+table.cards td.empty{display:none}
+table.cards td:last-child{grid-column:1/-1;margin-top:6px}
+}
+.foot{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 30px max(16px,env(safe-area-inset-left,0px));color:#9fae8c;font-size:13px}
+.foot a{color:var(--light)}</style>
+</head>
+<body>
+<a class="skip" href="#doc">Przejdź do treści</a>
+<header class="hero"><div><a href="index.html"><img src="img/wordmark.webp" width="340" height="120" alt="Onjon – wiki"></a><p>Wiki · zasady, frakcje i wszystkie karty</p><a class="play" href="../">Zagraj w Onjona</a></div></header>
+<div class="wrap"><nav aria-label="Strony wiki"><a href="index.html">Start</a><a href="Zasady.html" aria-current="page">Zasady</a><a href="Frakcje.html">Frakcje</a><a href="Frakcja-Bagno.html">Bagno</a><a href="Frakcja-Zamek.html">Zamek</a><a href="Frakcja-Las.html">Las</a><a href="Frakcja-Kraina-Slodyczy.html">Kraina Słodyczy</a><a href="Frakcja-Sabat-Wiedzm.html">Sabat Wiedźm</a><a href="Karty.html">Karty</a><a href="Zdolnosci.html">Zdolności</a><a href="Tryby-gry.html">Tryby gry</a><a href="Odznaki.html">Odznaki</a></nav><article id="doc">
+<h1 id="zasady-gry">Zasady gry</h1>
+<h2 id="cel-gry">Cel gry</h2>
+<p><strong>Wygraj 2 z 3 rund.</strong> Rundę bierze ten, kto ma wyższą sumę siły wszystkich kart na planszy.</p>
+<p><strong>Dwa życia.</strong> Przegrana runda zabiera serce. Remis zabiera serce obu stronom (chyba że gra Zamek – on wygrywa remisy).</p>
+<h2 id="twoja-tura">Twoja tura</h2>
+<ul><li><strong>Zagraj kartę</strong> — Dotknij karty, by zobaczyć opis, i dotknij ponownie, by zagrać. Możesz też przeciągnąć ją na rząd. Przytrzymaj, by ją powiększyć.</li><li><strong>Spasuj</strong> — Gdy prowadzisz albo chcesz oszczędzić karty. Po pasie nie zagrasz już do końca rundy.</li><li><strong>Wymiana kart</strong> — Na początku każdej rundy wymieniasz do 2 kart na losowe z talii: dotknij, potem dotknij ponownie.</li><li><strong>Moc dowódcy</strong> — Przycisk obok ręki. Działa raz na grę i kosztuje turę. Przytrzymaj go, by poznać moc.</li></ul>
+<p>Gdy supeł (zdolność _Supeł_) blokuje wszystkie Twoje zagrania: Oddanie tury za kartę jest dostępne tylko wtedy, gdy supeł blokuje wszystkie legalne zagrania z ręki.</p>
+<h2 id="plansza">Plansza</h2>
+<ul><li><strong>Wręcz</strong> — Górny z Twoich rzędów. Osłabia go Ulewa.</li><li><strong>Dystans</strong> — Dolny z Twoich rzędów. Osłabia go Mgła bagienna.</li><li><strong>Pogoda</strong> — Obniża siłę kart w rzędzie do 1 po obu stronach. Słoneczko ją usuwa.</li><li><strong>Eliksir</strong> — Podwaja siłę całego Twojego rzędu do końca rundy.</li></ul>
+<h2 id="wygląd-karty">Wygląd karty</h2>
+<ul><li><strong>Medalion siły</strong> — Tarcza w lewym górnym rogu pokazuje siłę karty. Złota tarcza i złota ramka to karta legendarna.</li><li><strong>Kolor medalionu</strong> — Na planszy medalion robi się zielony, gdy karta jest silniejsza niż zwykle, i czerwony, gdy jest słabsza (np. przez pogodę). Przy każdej zmianie siły podskakuje.</li><li><strong>Pasek mocy</strong> — Na dole karty w ręce: kolorowy pasek z mocą karty albo jej rzędem. Na planszy moc pokazuje okrągły znaczek w rogu karty.</li><li><strong>Karty specjalne</strong> — Nie mają siły ani medalionu – działają od razu po zagraniu.</li><li><strong>Przytrzymaj</strong> — Przytrzymaj kartę, dowódcę albo kartę na planszy, by zobaczyć pełny opis.</li></ul>
+<h2 id="przemiany">Przemiany</h2>
+<p>Eliksir zagrany na rząd z Osłem zmienia go w Szlachetnego Rumaka (siła 7). Na rząd z Ogrem: Ogr staje się Rycerzem z Bagna (siła 11), ale przestaje być kartą legendarną. Przemiany są trwałe.</p>
+<h2 id="pułapki">Pułapki</h2>
+<p>Pułapkę kładziesz zakrytą zamiast zagrania karty. Przeciwnik widzi tylko rewers. Działa raz, do końca rundy, także gdy spasujesz. Możesz mieć 2 naraz, a niewykorzystane przepadają zakryte. Pełna lista: <a href="Zdolnosci.html#pułapki">Zdolności</a>.</p>
+<h2 id="zegar">Zegar</h2>
+<p>Gra we dwoje: 30 sekund na ruch, online 45. Żółta – Twoja tura, fioletowa – tura przeciwnika (online). Gdy piasek się skończy, tracisz losową kartę z ręki. Online trzy razy z rzędu oznaczają walkower.</p>
+<h2 id="wskazówki">Wskazówki</h2>
+<ul><li><strong>Nie wydawaj wszystkiego od razu</strong> — Karty nie wracają między rundami. Czasem warto przegrać rundę i zachować mocne karty na kolejną.</li><li><strong>Cmentarz</strong> — Dotknij ikony nagrobka, by zobaczyć pokonane karty. Medycy przywracają je do gry.</li><li><strong>Menu i zapis</strong> — Przycisk w lewym górnym rogu wstrzymuje grę. Partia zapisuje się sama.</li><li><strong>Muzyka frakcji</strong> — Każda frakcja ma własną melodię, a menu swoją. Głośność, język i inne opcje są w ustawieniach (drewniana zębatka w menu głównym).</li></ul>
+</article></div>
+<p class="foot">Strony powstają z danych gry, więc zgadzają się z tym, co widać w grze. <a href="../">Zagraj w Onjona</a></p>
+</body>
+</html>

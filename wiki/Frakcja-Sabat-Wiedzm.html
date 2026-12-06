@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frakcja: Sabat Wiedźm · Wiki Onjona</title>
+<meta name="description" content="Onjon – baśniowa gra karciana w przeglądarce. Zasady, frakcje, wszystkie karty i ich działanie.">
+<meta name="theme-color" content="#121a12">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
+<link rel="preload" href="fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Alegreya;font-weight:700;font-display:swap;src:url(fonts/alegreya-700.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-400.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-700.woff2) format('woff2')}
+:root{--bg:#121a12;--bg2:#1b261a;--parch:#f4ecd8;--parch2:#ead9b4;--ink:#2a2116;--soft:#6b5a42;--gold:#e0a93c;--gold-d:#a8741c;--line:#d9c7a3;--light:#f2e4bd;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--light);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--gold);color:#1b1408;padding:8px 14px;border-radius:8px}
+.hero{display:grid;place-items:center;text-align:center;min-height:180px;background:linear-gradient(180deg,rgb(18 26 18/.15),var(--bg) 96%),url(img/plate.webp) center/cover;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero a{display:block}
+.hero img{width:min(340px,68vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 4px 8px rgb(0 0 0/.5))}
+.hero p{margin:6px 0 0;font:700 18px/1.3 Alegreya,Georgia,serif;font-style:italic;text-shadow:0 2px 6px #000}
+.play{display:inline-block;margin-top:12px;font:700 16px Nunito,sans-serif;color:#1b1408;background:var(--gold);border-radius:22px;padding:9px 22px;text-decoration:none;box-shadow:0 3px 0 var(--gold-d)}
+.play:focus-visible,nav a:focus-visible{outline:3px solid var(--light);outline-offset:2px}
+.wrap{display:grid;gap:20px;max-width:1240px;margin:0 auto;padding-block:8px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));grid-template-columns:minmax(0,1fr)}
+@media(min-width:920px){.wrap{grid-template-columns:220px minmax(0,1fr)}}
+nav{align-self:start;display:flex;flex-wrap:wrap;gap:8px}
+@media(min-width:920px){nav{flex-direction:column;position:sticky;top:16px}}
+nav a{font:700 15px Nunito,sans-serif;text-decoration:none;color:var(--light);background:var(--bg2);border:1px solid #33452f;border-radius:22px;padding:9px 16px;min-height:44px;display:flex;align-items:center}
+nav a:hover{border-color:var(--gold)}
+nav a[aria-current]{background:var(--gold);border-color:var(--gold);color:#1b1408}
+article{background:var(--parch);color:var(--ink);border-radius:14px;padding:clamp(18px,3vw,36px);box-shadow:0 0 0 2px #5a4326,0 10px 30px rgb(0 0 0/.45);background-image:radial-gradient(ellipse at 20% 0%,rgb(255 255 255/.5),transparent 55%),radial-gradient(ellipse at 100% 100%,rgb(168 116 28/.12),transparent 60%)}
+article h1{font:700 clamp(30px,5vw,42px)/1.1 Alegreya,Georgia,serif;margin:0 0 14px;color:#3b2a12;text-wrap:balance}
+article h2{font:700 26px/1.15 Alegreya,Georgia,serif;color:var(--gold-d);margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);scroll-margin-top:12px}
+article h3{font:700 21px/1.2 Alegreya,Georgia,serif;color:#3b2a12;margin:22px 0 8px}
+article p,article li{max-width:75ch}
+article a{color:#7a4f0c;font-weight:700;text-decoration-color:var(--gold);text-underline-offset:3px}
+article strong{color:#3b2a12}
+article code{background:var(--parch2);padding:.1em .35em;border-radius:5px;font-size:88%}
+.lead{float:right;width:min(220px,40%);height:auto;margin:0 0 12px 18px;border-radius:12px;box-shadow:0 0 0 2px #5a4326,0 6px 16px rgb(0 0 0/.3);background:var(--parch2)}
+.tbl{overflow-x:auto;margin:0 0 18px;border-radius:10px;box-shadow:0 0 0 1px var(--line);clear:both}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th{background:#3b2a12;color:var(--light);font:700 14px Nunito,sans-serif;text-align:left;padding:8px 12px;white-space:nowrap}
+td{padding:7px 12px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:rgb(234 217 180/.45)}
+td:last-child{min-width:240px}
+table.cards td:first-child{width:91px;padding:6px}
+table.cards img{display:block;width:75px;height:auto;filter:drop-shadow(0 2px 3px rgb(0 0 0/.3))}
+/* Phone: each card is a tile – its picture beside the name, the facts and what it does under it. */
+@media(max-width:700px){
+.tbl:has(table.cards){overflow:visible;box-shadow:none}
+table.cards,table.cards tbody{display:block}
+table.cards thead{display:none}
+table.cards tr{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:12px;padding:10px;margin-bottom:10px;border-radius:10px;background:rgb(234 217 180/.45);box-shadow:0 0 0 1px var(--line)}
+table.cards td{display:block;border:0;padding:1px 0;min-width:0}
+table.cards td:first-child{grid-row:span 9;width:auto;padding:0}
+table.cards td:not(:first-child):not(:nth-child(2))::before{content:attr(data-label) ': ';font-weight:700;color:var(--soft)}
+table.cards td:nth-child(2){font-size:16px}
+table.cards td.empty{display:none}
+table.cards td:last-child{grid-column:1/-1;margin-top:6px}
+}
+.foot{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 30px max(16px,env(safe-area-inset-left,0px));color:#9fae8c;font-size:13px}
+.foot a{color:var(--light)}</style>
+</head>
+<body>
+<a class="skip" href="#doc">Przejdź do treści</a>
+<header class="hero"><div><a href="index.html"><img src="img/wordmark.webp" width="340" height="120" alt="Onjon – wiki"></a><p>Wiki · zasady, frakcje i wszystkie karty</p><a class="play" href="../">Zagraj w Onjona</a></div></header>
+<div class="wrap"><nav aria-label="Strony wiki"><a href="index.html">Start</a><a href="Zasady.html">Zasady</a><a href="Frakcje.html">Frakcje</a><a href="Frakcja-Bagno.html">Bagno</a><a href="Frakcja-Zamek.html">Zamek</a><a href="Frakcja-Las.html">Las</a><a href="Frakcja-Kraina-Slodyczy.html">Kraina Słodyczy</a><a href="Frakcja-Sabat-Wiedzm.html" aria-current="page">Sabat Wiedźm</a><a href="Karty.html">Karty</a><a href="Zdolnosci.html">Zdolności</a><a href="Tryby-gry.html">Tryby gry</a><a href="Odznaki.html">Odznaki</a></nav><article id="doc">
+<h1 id="frakcja-sabat-wiedźm">Frakcja: Sabat Wiedźm</h1><img class="lead" src="img/baba-jaga.webp" width="220" height="220" alt="Dowódca frakcji">
+<p><strong>Dowódca:</strong> Baba Jaga — jako przeciwnik komputerowy: złośliwa.</p>
+<p><strong>Cecha frakcji:</strong> Sabat Wiedźm: po przegranej rundzie losowa jednostka wraca z Twojego cmentarza.</p>
+<h2 id="moce-dowódcy">Moce dowódcy</h2>
+<p>Jedną z trzech wybierasz po rozpoczęciu partii. Przycisk obok ręki. Działa raz na grę i kosztuje turę. Przytrzymaj go, by poznać moc.</p>
+<ul><li><strong>Złe oko</strong> — Najsilniejsza jednostka wroga (także legendarna) i druga po niej (nielegendarna) mają na stałe siłę 1.</li><li><strong>Klątwa milczenia</strong> — Przeciwnik traci moc dowódcy, jeśli jeszcze jej nie użył.</li><li><strong>Wiedźmi wywar</strong> — Losowa karta z Twojego cmentarza wraca do ręki.</li></ul>
+<h2 id="combo-frakcji-lot-na-miotle">Combo frakcji: Lot na miotle</h2>
+<p>Miotła Latająca ma +3, gdy stoi w jednym rzędzie z Babą Jagą.</p>
+<h2 id="karty-17">Karty (17)</h2>
+<div class="tbl"><table class="cards"><thead><tr><th>Wygląd</th><th>Karta</th><th>Rodzaj</th><th>Siła</th><th>Rząd</th><th>Działanie</th></tr></thead><tbody><tr><td data-label="Wygląd"><img src="karty/wilk-ostatniego-gwizdu.webp" width="75" height="105" alt="Wilk Ostatniego Gwizdu" loading="lazy"></td><td data-label="Karta"><strong>Wilk Ostatniego Gwizdu</strong></td><td data-label="Rodzaj">Jednostka legendarna</td><td data-label="Siła">8</td><td data-label="Rząd">Wręcz</td><td data-label="Działanie">Legenda: karta legendarna jest odporna na pogodę, eliksir i płomień.</td></tr><tr><td data-label="Wygląd"><img src="karty/baba-jaga.webp" width="75" height="105" alt="Baba Jaga" loading="lazy"></td><td data-label="Karta"><strong>Baba Jaga</strong></td><td data-label="Rodzaj">Jednostka legendarna</td><td data-label="Siła">7</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">Legenda: karta legendarna jest odporna na pogodę, eliksir i płomień.</td></tr><tr><td data-label="Wygląd"><img src="karty/zakleta-ropucha.webp" width="75" height="105" alt="Zaklęta Ropucha" loading="lazy"></td><td data-label="Karta"><strong>Zaklęta Ropucha</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">7</td><td data-label="Rząd">Wręcz</td><td data-label="Działanie">—</td></tr><tr><td data-label="Wygląd"><img src="karty/wiedzma-hortensja.webp" width="75" height="105" alt="Wiedźma Hortensja" loading="lazy"></td><td data-label="Karta"><strong>Wiedźma Hortensja</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">6</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">—</td></tr><tr><td data-label="Wygląd"><img src="karty/kruk-zwiastun.webp" width="75" height="105" alt="Kruk Zwiastun" loading="lazy"></td><td data-label="Karta"><strong>Kruk Zwiastun</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">4</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">Medyk: wskrzeszasz wybraną kartę z cmentarza (bez kart legendarnych i specjalnych).</td></tr><tr><td data-label="Wygląd"><img src="karty/miotla-latajaca.webp" width="75" height="105" alt="Miotła Latająca" loading="lazy"></td><td data-label="Karta"><strong>Miotła Latająca</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">4</td><td data-label="Rząd">Dowolny</td><td data-label="Działanie">Akrobata: może stanąć w dowolnym rzędzie.</td></tr><tr><td data-label="Wygląd"><img src="karty/wiedzma-gryzolda.webp" width="75" height="105" alt="Wiedźma Gryzolda" loading="lazy"></td><td data-label="Karta"><strong>Wiedźma Gryzolda</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">4</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">Zew: Uczennica Czarownicy z Twojej talii dołącza do jej rzędu.</td></tr><tr><td data-label="Wygląd"><img src="karty/dyniara-klotylda.webp" width="75" height="105" alt="Dyniara Klotylda" loading="lazy"></td><td data-label="Karta"><strong>Dyniara Klotylda</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">3</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">Dynia: wybuchowa dynia niszczy najsłabszą wrogą jednostkę (poza legendarnymi).</td></tr><tr><td data-label="Wygląd"><img src="karty/flecista-szczurolap.webp" width="75" height="105" alt="Flecista Szczurołap" loading="lazy"></td><td data-label="Karta"><strong>Flecista Szczurołap</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">3</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">Supeł: przeciwnik nie może zagrać jednostki do swojego silniejszego rzędu w najbliższej turze. Przy braku legalnej karty może odrzucić losową jednostkę i oddać turę.</td></tr><tr><td data-label="Wygląd"><img src="karty/jablkowa-macocha.webp" width="75" height="105" alt="Jabłkowa Macocha" loading="lazy"></td><td data-label="Karta"><strong>Jabłkowa Macocha</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">3</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">Supeł: przeciwnik nie może zagrać jednostki do swojego silniejszego rzędu w najbliższej turze. Przy braku legalnej karty może odrzucić losową jednostkę i oddać turę.</td></tr><tr><td data-label="Wygląd"><img src="karty/ozywiony-kredens.webp" width="75" height="105" alt="Ożywiony Kredens" loading="lazy"></td><td data-label="Karta"><strong>Ożywiony Kredens</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">3</td><td data-label="Rząd">Wręcz</td><td data-label="Działanie">Supeł: przeciwnik nie może zagrać jednostki do swojego silniejszego rzędu w najbliższej turze. Przy braku legalnej karty może odrzucić losową jednostkę i oddać turę.</td></tr><tr><td data-label="Wygląd"><img src="karty/czarny-kot.webp" width="75" height="105" alt="Czarny Kot" loading="lazy"></td><td data-label="Karta"><strong>Czarny Kot</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">2</td><td data-label="Rząd">Wręcz</td><td data-label="Działanie">Szpieg: trafia na stronę wroga, a Ty dobierasz 2 karty.</td></tr><tr><td data-label="Wygląd"><img src="karty/koci-szept.webp" width="75" height="105" alt="Koci Szept" loading="lazy"></td><td data-label="Karta"><strong>Koci Szept</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">2</td><td data-label="Rząd">Wręcz</td><td data-label="Działanie">Łup: jeśli po zagraniu tej karty przeciwnik ma w ręce więcej kart niż Ty, dobierasz 1 kartę.</td></tr><tr><td data-label="Wygląd"><img src="karty/uczennica-czarownicy.webp" width="75" height="105" alt="Uczennica Czarownicy" loading="lazy"></td><td data-label="Karta"><strong>Uczennica Czarownicy</strong> ×3</td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">2</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">Więź: identyczne karty w rzędzie mnożą swoją siłę.</td></tr><tr><td data-label="Wygląd"><img src="karty/kociol-klatw.webp" width="75" height="105" alt="Kocioł Klątw" loading="lazy"></td><td data-label="Karta"><strong>Kocioł Klątw</strong></td><td data-label="Rodzaj">Specjalna</td><td data-label="Siła">—</td><td data-label="Rząd">—</td><td data-label="Działanie">Kocioł klątw: silniejszy rząd przeciwnika ma siłę 1 do końca rundy.</td></tr></tbody></table></div>
+</article></div>
+<p class="foot">Strony powstają z danych gry, więc zgadzają się z tym, co widać w grze. <a href="../">Zagraj w Onjona</a></p>
+</body>
+</html>

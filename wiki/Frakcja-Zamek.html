@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frakcja: Zamek · Wiki Onjona</title>
+<meta name="description" content="Onjon – baśniowa gra karciana w przeglądarce. Zasady, frakcje, wszystkie karty i ich działanie.">
+<meta name="theme-color" content="#121a12">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
+<link rel="preload" href="fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Alegreya;font-weight:700;font-display:swap;src:url(fonts/alegreya-700.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-400.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-700.woff2) format('woff2')}
+:root{--bg:#121a12;--bg2:#1b261a;--parch:#f4ecd8;--parch2:#ead9b4;--ink:#2a2116;--soft:#6b5a42;--gold:#e0a93c;--gold-d:#a8741c;--line:#d9c7a3;--light:#f2e4bd;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--light);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--gold);color:#1b1408;padding:8px 14px;border-radius:8px}
+.hero{display:grid;place-items:center;text-align:center;min-height:180px;background:linear-gradient(180deg,rgb(18 26 18/.15),var(--bg) 96%),url(img/plate.webp) center/cover;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero a{display:block}
+.hero img{width:min(340px,68vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 4px 8px rgb(0 0 0/.5))}
+.hero p{margin:6px 0 0;font:700 18px/1.3 Alegreya,Georgia,serif;font-style:italic;text-shadow:0 2px 6px #000}
+.play{display:inline-block;margin-top:12px;font:700 16px Nunito,sans-serif;color:#1b1408;background:var(--gold);border-radius:22px;padding:9px 22px;text-decoration:none;box-shadow:0 3px 0 var(--gold-d)}
+.play:focus-visible,nav a:focus-visible{outline:3px solid var(--light);outline-offset:2px}
+.wrap{display:grid;gap:20px;max-width:1240px;margin:0 auto;padding-block:8px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));grid-template-columns:minmax(0,1fr)}
+@media(min-width:920px){.wrap{grid-template-columns:220px minmax(0,1fr)}}
+nav{align-self:start;display:flex;flex-wrap:wrap;gap:8px}
+@media(min-width:920px){nav{flex-direction:column;position:sticky;top:16px}}
+nav a{font:700 15px Nunito,sans-serif;text-decoration:none;color:var(--light);background:var(--bg2);border:1px solid #33452f;border-radius:22px;padding:9px 16px;min-height:44px;display:flex;align-items:center}
+nav a:hover{border-color:var(--gold)}
+nav a[aria-current]{background:var(--gold);border-color:var(--gold);color:#1b1408}
+article{background:var(--parch);color:var(--ink);border-radius:14px;padding:clamp(18px,3vw,36px);box-shadow:0 0 0 2px #5a4326,0 10px 30px rgb(0 0 0/.45);background-image:radial-gradient(ellipse at 20% 0%,rgb(255 255 255/.5),transparent 55%),radial-gradient(ellipse at 100% 100%,rgb(168 116 28/.12),transparent 60%)}
+article h1{font:700 clamp(30px,5vw,42px)/1.1 Alegreya,Georgia,serif;margin:0 0 14px;color:#3b2a12;text-wrap:balance}
+article h2{font:700 26px/1.15 Alegreya,Georgia,serif;color:var(--gold-d);margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);scroll-margin-top:12px}
+article h3{font:700 21px/1.2 Alegreya,Georgia,serif;color:#3b2a12;margin:22px 0 8px}
+article p,article li{max-width:75ch}
+article a{color:#7a4f0c;font-weight:700;text-decoration-color:var(--gold);text-underline-offset:3px}
+article strong{color:#3b2a12}
+article code{background:var(--parch2);padding:.1em .35em;border-radius:5px;font-size:88%}
+.lead{float:right;width:min(220px,40%);height:auto;margin:0 0 12px 18px;border-radius:12px;box-shadow:0 0 0 2px #5a4326,0 6px 16px rgb(0 0 0/.3);background:var(--parch2)}
+.tbl{overflow-x:auto;margin:0 0 18px;border-radius:10px;box-shadow:0 0 0 1px var(--line);clear:both}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th{background:#3b2a12;color:var(--light);font:700 14px Nunito,sans-serif;text-align:left;padding:8px 12px;white-space:nowrap}
+td{padding:7px 12px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:rgb(234 217 180/.45)}
+td:last-child{min-width:240px}
+table.cards td:first-child{width:91px;padding:6px}
+table.cards img{display:block;width:75px;height:auto;filter:drop-shadow(0 2px 3px rgb(0 0 0/.3))}
+/* Phone: each card is a tile – its picture beside the name, the facts and what it does under it. */
+@media(max-width:700px){
+.tbl:has(table.cards){overflow:visible;box-shadow:none}
+table.cards,table.cards tbody{display:block}
+table.cards thead{display:none}
+table.cards tr{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:12px;padding:10px;margin-bottom:10px;border-radius:10px;background:rgb(234 217 180/.45);box-shadow:0 0 0 1px var(--line)}
+table.cards td{display:block;border:0;padding:1px 0;min-width:0}
+table.cards td:first-child{grid-row:span 9;width:auto;padding:0}
+table.cards td:not(:first-child):not(:nth-child(2))::before{content:attr(data-label) ': ';font-weight:700;color:var(--soft)}
+table.cards td:nth-child(2){font-size:16px}
+table.cards td.empty{display:none}
+table.cards td:last-child{grid-column:1/-1;margin-top:6px}
+}
+.foot{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 30px max(16px,env(safe-area-inset-left,0px));color:#9fae8c;font-size:13px}
+.foot a{color:var(--light)}</style>
+</head>
+<body>
+<a class="skip" href="#doc">Przejdź do treści</a>
+<header class="hero"><div><a href="index.html"><img src="img/wordmark.webp" width="340" height="120" alt="Onjon – wiki"></a><p>Wiki · zasady, frakcje i wszystkie karty</p><a class="play" href="../">Zagraj w Onjona</a></div></header>
+<div class="wrap"><nav aria-label="Strony wiki"><a href="index.html">Start</a><a href="Zasady.html">Zasady</a><a href="Frakcje.html">Frakcje</a><a href="Frakcja-Bagno.html">Bagno</a><a href="Frakcja-Zamek.html" aria-current="page">Zamek</a><a href="Frakcja-Las.html">Las</a><a href="Frakcja-Kraina-Slodyczy.html">Kraina Słodyczy</a><a href="Frakcja-Sabat-Wiedzm.html">Sabat Wiedźm</a><a href="Karty.html">Karty</a><a href="Zdolnosci.html">Zdolności</a><a href="Tryby-gry.html">Tryby gry</a><a href="Odznaki.html">Odznaki</a></nav><article id="doc">
+<h1 id="frakcja-zamek">Frakcja: Zamek</h1><img class="lead" src="img/lord-niskoswiat.webp" width="220" height="220" alt="Dowódca frakcji">
+<p><strong>Dowódca:</strong> Lord Niskoświat — jako przeciwnik komputerowy: podstępny.</p>
+<p><strong>Cecha frakcji:</strong> Zamek: rundy zakończone remisem wygrywa Zamek.</p>
+<h2 id="moce-dowódcy">Moce dowódcy</h2>
+<p>Jedną z trzech wybierasz po rozpoczęciu partii. Przycisk obok ręki. Działa raz na grę i kosztuje turę. Przytrzymaj go, by poznać moc.</p>
+<ul><li><strong>Rozkaz Lorda</strong> — Przejmuje najsilniejszą jednostkę wroga, także legendarną.</li><li><strong>Królewski podatek</strong> — Przeciwnik odrzuca najsilniejszą kartę z ręki.</li><li><strong>Pobór</strong> — 2 najsilniejsze jednostki z Twojej talii (bez szpiegów i kart legendarnych) od razu stają na planszy.</li></ul>
+<h2 id="combo-frakcji-prawdziwy-chłopiec">Combo frakcji: Prawdziwy chłopiec</h2>
+<p>Gdy zagrasz Wróżkę Dobrodziejkę, a po Twojej stronie będzie Pinokio, stanie się on Prawdziwym Chłopcem (siła 8). Nie będzie już mógł zmieniać rzędu.</p>
+<h2 id="karty-17">Karty (17)</h2>
+<div class="tbl"><table class="cards"><thead><tr><th>Wygląd</th><th>Karta</th><th>Rodzaj</th><th>Siła</th><th>Rząd</th><th>Działanie</th></tr></thead><tbody><tr><td data-label="Wygląd"><img src="karty/kocur-w-kozakach.webp" width="75" height="105" alt="Kocur w Kozakach" loading="lazy"></td><td data-label="Karta"><strong>Kocur w Kozakach</strong></td><td data-label="Rodzaj">Jednostka legendarna</td><td data-label="Siła">7</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">Legenda: karta legendarna jest odporna na pogodę, eliksir i płomień.</td></tr><tr><td data-label="Wygląd"><img src="karty/straznik-wiezy.webp" width="75" height="105" alt="Strażnik Wieży" loading="lazy"></td><td data-label="Karta"><strong>Strażnik Wieży</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">7</td><td data-label="Rząd">Wręcz</td><td data-label="Działanie">—</td></tr><tr><td data-label="Wygląd"><img src="karty/krolewna-drzemka.webp" width="75" height="105" alt="Królewna Drzemka" loading="lazy"></td><td data-label="Karta"><strong>Królewna Drzemka</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">6</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">—</td></tr><tr><td data-label="Wygląd"><img src="karty/ksiezniczka-zlotowarkocz.webp" width="75" height="105" alt="Księżniczka Złotowarkocz" loading="lazy"></td><td data-label="Karta"><strong>Księżniczka Złotowarkocz</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">5</td><td data-label="Rząd">Dowolny</td><td data-label="Działanie">Akrobata: może stanąć w dowolnym rzędzie.</td></tr><tr><td data-label="Wygląd"><img src="karty/kat-teofil.webp" width="75" height="105" alt="Kat Teofil" loading="lazy"></td><td data-label="Karta"><strong>Kat Teofil</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">4</td><td data-label="Rząd">Wręcz</td><td data-label="Działanie">Brawo: każda inna jednostka w tym samym rzędzie ma +1 siły (karty legendarne bez zmian).</td></tr><tr><td data-label="Wygląd"><img src="karty/krolowa-twardoglowa.webp" width="75" height="105" alt="Królowa Twardogłowa" loading="lazy"></td><td data-label="Karta"><strong>Królowa Twardogłowa</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">4</td><td data-label="Rząd">Wręcz</td><td data-label="Działanie">Opór: +3 siły, gdy Twoja strona przegrała już którąś rundę. W kampanii, gdy zaczynasz z jednym życiem, Twoja premia działa od początku.</td></tr><tr><td data-label="Wygląd"><img src="karty/lord-niskoswiat.webp" width="75" height="105" alt="Lord Niskoświat" loading="lazy"></td><td data-label="Karta"><strong>Lord Niskoświat</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">4</td><td data-label="Rząd">Wręcz</td><td data-label="Działanie">Szpieg: trafia na stronę wroga, a Ty dobierasz 2 karty.</td></tr><tr><td data-label="Wygląd"><img src="karty/nadworny-blazen.webp" width="75" height="105" alt="Nadworny Błazen" loading="lazy"></td><td data-label="Karta"><strong>Nadworny Błazen</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">4</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">—</td></tr><tr><td data-label="Wygląd"><img src="karty/pinokio-akrobata.webp" width="75" height="105" alt="Pinokio Akrobata" loading="lazy"></td><td data-label="Karta"><strong>Pinokio Akrobata</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">4</td><td data-label="Rząd">Dowolny</td><td data-label="Działanie">Akrobata: może stanąć w dowolnym rzędzie.</td></tr><tr><td data-label="Wygląd"><img src="karty/krolewicz-artek.webp" width="75" height="105" alt="Królewicz Artek" loading="lazy"></td><td data-label="Karta"><strong>Królewicz Artek</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">2</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">Mowa: najsłabsza wroga jednostka o sile do 3 (poza legendarnymi) przechodzi na Twoją stronę.</td></tr><tr><td data-label="Wygląd"><img src="karty/krolewna-ze-swita.webp" width="75" height="105" alt="Królewna ze Świtą" loading="lazy"></td><td data-label="Karta"><strong>Królewna ze Świtą</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">2</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">Brawo: każda inna jednostka w tym samym rzędzie ma +1 siły (karty legendarne bez zmian).</td></tr><tr><td data-label="Wygląd"><img src="karty/kopciuszek.webp" width="75" height="105" alt="Księżniczka bez buta" loading="lazy"></td><td data-label="Karta"><strong>Księżniczka bez buta</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">2</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">Medyk: wskrzeszasz wybraną kartę z cmentarza (bez kart legendarnych i specjalnych).</td></tr><tr><td data-label="Wygląd"><img src="karty/slepa-myszka.webp" width="75" height="105" alt="Ślepa Myszka" loading="lazy"></td><td data-label="Karta"><strong>Ślepa Myszka</strong> ×3</td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">2</td><td data-label="Rząd">Dystans</td><td data-label="Działanie">Więź: identyczne karty w rzędzie mnożą swoją siłę.</td></tr><tr><td data-label="Wygląd"><img src="karty/zabi-ksiaze.webp" width="75" height="105" alt="Żabi Książę" loading="lazy"></td><td data-label="Karta"><strong>Żabi Książę</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">2</td><td data-label="Rząd">Wręcz</td><td data-label="Działanie">Szpieg: trafia na stronę wroga, a Ty dobierasz 2 karty.</td></tr><tr><td data-label="Wygląd"><img src="karty/ksiaze-wspanialy.webp" width="75" height="105" alt="Książę Wspaniały" loading="lazy"></td><td data-label="Karta"><strong>Książę Wspaniały</strong></td><td data-label="Rodzaj">Jednostka</td><td data-label="Siła">1</td><td data-label="Rząd">Wręcz</td><td data-label="Działanie">Maska: przybiera siłę najsilniejszej wrogiej jednostki (poza legendarnymi). Gdy przeciwnik nie ma kogo udawać, zostaje słaby.</td></tr></tbody></table></div>
+</article></div>
+<p class="foot">Strony powstają z danych gry, więc zgadzają się z tym, co widać w grze. <a href="../">Zagraj w Onjona</a></p>
+</body>
+</html>
