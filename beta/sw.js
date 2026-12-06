@@ -1,6 +1,6 @@
 /*! © 2026 suwalzky. Wszelkie prawa zastrzeżone. All rights reserved. */
-const V='onjon-beta-6dbbabb6';const MINE=k=>k.startsWith('onjon-beta-');
-const CORE=["./","./assets/builder-CEx-X8w3.css","./assets/builder-Cu3aMwUk.js","./assets/bundler-BOv17hp2.js","./assets/decks-DJFQCW69.js","./assets/index-BiDzwJDM.css","./assets/index-D8JPDA0f.js","./assets/info-DO9hqCUu.js","./assets/settings-DnIejYqF.js","./assets/shop-DpoTyzTL.js","./assets/ui-C8BW4cDI.css","./assets/ui-DkCF9AnY.js","./assets/wallet-LsN9VtOM.js","./manifest.webmanifest","./icon-192.png","./icon-512.png","./favicon-32.png"];
+const V='onjon-beta-7bcb127a';const MINE=k=>k.startsWith('onjon-beta-');
+const CORE=["./","./assets/builder-C7q525o_.js","./assets/builder-CEx-X8w3.css","./assets/decks-BYjXZ4SG.js","./assets/expedition-B-X3Euzz.js","./assets/index-B3MQF6kh.css","./assets/index-CFOZWK-8.js","./assets/info-BeN873bv.js","./assets/onlineGame-D7CtY9zF.js","./assets/releaseNotes-Cs0xY6dg.js","./assets/settings-BZk1VDq2.js","./assets/shop-D6qPzY1s.js","./assets/ui-C8BW4cDI.css","./assets/ui-CnSNrepW.js","./assets/wallet-Ry7g2m7X.js","./basn/fonts/alegreya-400.woff2","./basn/fonts/alegreya-700.woff2","./basn/fonts/nunito-400.woff2","./basn/fonts/nunito-700.woff2","./manifest.webmanifest","./icon-192.png","./favicon-32.png"];
 const M='music-onjon-beta-9566c27c';const MM=k=>k.startsWith('music-onjon-beta-');const MF=new Set();
 // Music is streamed with Range requests (answered 206, which cache.put rejects): keep the whole file under a plain key (origin+path) and serve ranges from it (Safari needs real 206s).
 // The player downloads only one format (Opus webm, or mp3 as a fallback): the type follows the file name.
