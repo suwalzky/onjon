@@ -1,6 +1,6 @@
 /*! © 2026 suwalzky. Wszelkie prawa zastrzeżone. All rights reserved. */
-const V='onjon-beta-55e03d0c';const MINE=k=>k.startsWith('onjon-beta-');
-const CORE=["./","./assets/builder-CCear2Vm.js","./assets/builder-CEx-X8w3.css","./assets/decks-iPBozdzI.js","./assets/expedition-qZdbZ0aF.js","./assets/index-DCKmOwcL.css","./assets/index-hqsbDD9O.js","./assets/info-Cr7n6wXJ.js","./assets/onlineGame-DA38isEs.js","./assets/releaseNotes-fADThMiQ.js","./assets/settings-mPc5bjU_.js","./assets/shop-p3Vw1a5m.js","./assets/ui-BFta2wUJ.js","./assets/ui-C8BW4cDI.css","./assets/wallet-C_oHMSEW.js","./basn/fonts/alegreya-400.woff2","./basn/fonts/alegreya-700.woff2","./basn/fonts/nunito-400.woff2","./basn/fonts/nunito-700.woff2","./manifest.webmanifest","./icon-192.png","./favicon-32.png"];
+const V='onjon-beta-ceffe43d';const MINE=k=>k.startsWith('onjon-beta-');
+const CORE=["./","./assets/builder-CEx-X8w3.css","./assets/builder-D62-p9Xl.js","./assets/decks-WNLC_lQi.js","./assets/expedition-kTt7D6QN.js","./assets/index-DCKmOwcL.css","./assets/index-cMAdtR4e.js","./assets/info-D0P6u8il.js","./assets/onlineGame-Bt9p0xph.js","./assets/releaseNotes-BXfKHgjp.js","./assets/settings-AvO4piZl.js","./assets/shop-0YEYlTjE.js","./assets/ui-3-G1p9Ty.js","./assets/ui-C8BW4cDI.css","./assets/wallet-CqKX9soe.js","./basn/fonts/alegreya-400.woff2","./basn/fonts/alegreya-700.woff2","./basn/fonts/nunito-400.woff2","./basn/fonts/nunito-700.woff2","./manifest.webmanifest","./icon-192.png","./favicon-32.png"];
 const M='music-onjon-beta-9566c27c';const MM=k=>k.startsWith('music-onjon-beta-');const MF=new Set();
 // Music is streamed with Range requests (answered 206, which cache.put rejects): keep the whole file under a plain key (origin+path) and serve ranges from it (Safari needs real 206s).
 // The player downloads only one format (Opus webm, or mp3 as a fallback): the type follows the file name.
@@ -33,8 +33,8 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  if(u.pathname.startsWith('/acct/'))return;
  // Server answers (cebuliony, online count…) are live data: only files from other sites (fonts) are kept, never fetch() calls.
  if(u.origin!==location.origin&&!['font','style','image','script'].includes(r.destination))return;
- // The beta in beta/ has its own service worker; never cache its pages as the main game.
- if(u.pathname.startsWith(new URL('beta/',self.registration.scope).pathname))return;
+ // The beta in beta/ has its own service worker, and wiki/ is a plain site: never cache their pages as the main game.
+ if(['beta/','wiki/'].some(d=>u.pathname.startsWith(new URL(d,self.registration.scope).pathname)))return;
  if(u.origin===location.origin&&r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put('./index.html',cp));return res}).catch(()=>caches.match('./index.html')));return}
  if(u.origin===location.origin&&/\.(mp3|webm)$/.test(u.pathname)){music(e,r,u);return}
  e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok||res.type==='opaque'){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res})))});
