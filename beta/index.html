@@ -22,20 +22,9 @@
     <link rel="apple-touch-icon" href="icon-192.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <!-- Pixelify Sans (classic look) and JetBrains Mono (room codes): loaded without blocking the first paint. -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=JetBrains+Mono:wght@800&display=swap"
-      media="print"
-      onload="this.media = 'all'"
-    />
-    <noscript
-      ><link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=JetBrains+Mono:wght@800&display=swap"
-    /></noscript>
-    <script type="module" crossorigin src="./assets/index-cMAdtR4e.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DCKmOwcL.css">
+    <!-- Pixelify Sans and JetBrains Mono (Google Fonts) only in the classic look: vite.config.ts, classicCss. -->
+    <script type="module" crossorigin src="./assets/index-_ehtAbWD.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C1dhawD4.css">
     <link rel="preload" href="./basn/fonts/alegreya-400.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="preload" href="./basn/fonts/alegreya-700.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="preload" href="./basn/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin="">
@@ -133,7 +122,10 @@
         </div>
         <p id="sts" hidden></p>
       </div>
-      <p id="cpy" data-nopd><button type="button" id="ver"></button> · © 2026 suwalzky</p>
+      <p id="cpy" data-nopd>
+        <button type="button" id="ver"></button><span class="cpy-sep"> · </span
+        ><span class="cpy-c">© 2026 suwalzky</span>
+      </p>
     </div>
     <div id="gy" hidden>
       <h1 id="gt"></h1>
