@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" data-icon="Miotła Latająca" data-icon-style="ink" role="img" aria-label="Miotła Latająca">
+  <g stroke="#35271c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 14 18 3q2-3 4 0 1 2-1 3l-1-1q1-1 0-1l-8 12Z" fill="#ae733c"/>
+    <path d="M10 12q-5 1-8 8l5 2 3-2 2 1q-1-5 2-7Z" fill="#efb83f"/>
+    <path d="m9 16-4 4m6-4-3 5" fill="none" stroke-width="1.1"/>
+    <path d="m10 12 4 2-1 2-4-2Z" fill="#ae733c"/>
+    <path d="M2 7h7M3 10h3m9 10h6m-4-3h5" fill="none"/>
+  </g>
+</svg>

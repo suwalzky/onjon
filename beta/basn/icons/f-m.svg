@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" data-icon="Sabat Wiedźm" data-icon-style="ink" role="img" aria-label="Sabat Wiedźm">
+  <g stroke="#35271c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 19-1 3h3l1-2m6 0 1 2h3l-1-3" fill="#9472a8"/>
+    <path d="M5 11q-5-1-3 4l2 1m15-5q5-1 3 4l-2 1" fill="none"/>
+    <path d="M5 9h14l2 7q0 5-9 5t-9-5Z" fill="#9472a8"/>
+    <path d="M15 12h4l1 4q0 4-7 4 4-3 2-8Z" fill="#5b3a7e" stroke="none"/>
+    <path d="M3 10q0-3 9-3t9 3q0 3-9 3T3 10Z" fill="#8ab456"/>
+    <path d="M7 9q2-2 4 0t4 0m-8 7 1 2" fill="none" stroke="#a8bd60" stroke-width="1.1"/>
+    <path d="M9 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3Zm6-1a1 1 0 1 0 0 2 1 1 0 1 0 0-2Z" fill="#789c81"/>
+  </g>
+</svg>
