@@ -1,6 +1,6 @@
 /*! © 2026 suwalzky. Wszelkie prawa zastrzeżone. All rights reserved. */
-const V='onjon-beta-06849b12';const MINE=k=>k.startsWith('onjon-beta-');
-const CORE=["./","./assets/account-CETw4Fil.js","./assets/builder-Cwd9GMFZ.js","./assets/builder-XiFKEEcG.css","./assets/decks-heWHzM5F.js","./assets/expedition-f6UcSQfx.js","./assets/index-BrybhyRQ.css","./assets/index-DFYMq4oA.js","./assets/info-UC6yWhoY.js","./assets/onlineGame-CdeBN7Ny.js","./assets/releaseNotes-CDSn5sf_.js","./assets/settings-70OZDMNQ.js","./assets/shop-C3nzKS1V.js","./assets/ui-B_9JjPvP.js","./assets/ui-C8BW4cDI.css","./assets/wallet-RK96efRQ.js","./manifest.webmanifest","./icon-192.png","./favicon-32.png"];
+const V='onjon-beta-7f6cb4d9';const MINE=k=>k.startsWith('onjon-beta-');
+const CORE=["./","./assets/account-CdpUObky.js","./assets/builder-DR1IUces.js","./assets/builder-XiFKEEcG.css","./assets/decks-BdJhpf8j.js","./assets/expedition--Julod0Z.js","./assets/index-BrybhyRQ.css","./assets/index-CmgDnUES.js","./assets/info-BEtbNa-G.js","./assets/onlineGame-E6Tudc47.js","./assets/releaseNotes-DBPzeedR.js","./assets/settings-l0RFedTz.js","./assets/shop-Coaif8kL.js","./assets/ui-C8BW4cDI.css","./assets/ui-DI_34sX_.js","./assets/wallet-D3opvgfB.js","./manifest.webmanifest","./icon-192.png","./favicon-32.png"];
 // Grafiki i fonty nowego wyglądu (basn/): własna pamięć A. BC – w instalacji (bez nich instalacja się nie kończy),
 // BW – w tle po aktywacji i przy każdym starcie z siecią (komunikat 'warm' ze strony), brakujące pliki dociągane od nowa.
 const A='basn-onjon-beta-486922b9';const MA=k=>k.startsWith('basn-onjon-beta-');
