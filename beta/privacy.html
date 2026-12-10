@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onjon – Prywatność / Privacy</title>
+<meta name="description" content="Onjon to darmowa, baśniowa gra karciana w przeglądarce i w aplikacji. Nie ma w niej reklam, zakupów ani kont z hasłem. Poniżej jest wszystko, co gra zapisuje, gdzie i jak to usunąć.">
+<link rel="icon" href="favicon-32.png">
+<style>
+:root{color-scheme:dark;--bg:#1d2517;--card:rgb(255 250 235/.07);--line:rgb(255 255 255/.14);--fg:#f3e8cc;--muted:rgb(243 232 204/.78);--gold:#f5d27a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#2f3d26,var(--bg) 70%) fixed;color:var(--fg);font:16px/1.6 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+nav{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+nav a{color:var(--fg);text-decoration:none;padding:6px 14px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+section{margin:16px 0 40px;padding:20px 22px;border-radius:20px;background:var(--card);box-shadow:inset 0 1px 0 rgb(255 255 255/.25),inset 0 0 0 1px var(--line),0 8px 22px rgb(0 0 0/.3)}
+h1{margin:0 0 8px;font:700 1.9rem/1.15 Alegreya,Georgia,serif;color:var(--gold);text-wrap:balance}
+h2{margin:1.6em 0 .3em;font:700 1.2rem/1.2 Alegreya,Georgia,serif;color:var(--gold)}
+p,li{color:var(--muted);max-width:65ch}
+.lead{color:var(--fg)}
+ol{padding-left:1.3em}
+a{color:var(--gold)}
+.btn{display:inline-block;margin-top:4px;padding:10px 20px;border-radius:999px;background:linear-gradient(180deg,#fade92,#d69e3e);color:#2b2118;font-weight:700;text-decoration:none;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.65),0 6px 16px rgb(0 0 0/.32)}
+.contact{margin-top:1.6em;font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#pl" hreflang="pl">Polski</a><a href="#en" hreflang="en">English</a></nav>
+<section id="pl" lang="pl">
+<h1>Polityka prywatności Onjona</h1>
+<p class="lead">Onjon to darmowa, baśniowa gra karciana w przeglądarce i w aplikacji. Nie ma w niej reklam, zakupów ani kont z hasłem. Poniżej jest wszystko, co gra zapisuje, gdzie i jak to usunąć.</p>
+<h2>Na tym urządzeniu</h2>
+<p>Gra zapisuje w przeglądarce Twoją nazwę, ustawienia, statystyki, odznaki, postępy i kod gracza. Nie używamy ciasteczek.</p>
+<h2>Na serwerze</h2>
+<p>Pod kodem gracza serwer trzyma kopię nazwy, odznak, statystyk i postępów. Z kodu powstaje jednokierunkowy kod znajomego – sam kod gracza nie jest nikomu pokazywany. Jeśli zarezerwujesz stałą nazwę, widzą ją inni gracze, a w rankingu także Twoje punkty i liczbę gier.</p>
+<h2>Gra przez internet</h2>
+<p>Serwer sędziego zna przebieg trwającej partii (ręce i talie), żeby pilnować uczciwości. Po partii zapisuje tylko wynik do rankingu. W trybie awaryjnym (bez serwera) przeciwnik widzi Twój adres IP.</p>
+<h2>Statystyki</h2>
+<p>Liczymy anonimowo wejścia, rodzaje partii i błędy gry. Nigdy nie wysyłamy nazw graczy ani kodu gracza.</p>
+<h2>Usuwanie</h2>
+<p>„Usuń moje dane” na ekranie kodu gracza kasuje kopię z serwera, Cebuliony z ich historią i kupionymi rzeczami, wpis w rankingu i na listach znajomych oraz zwalnia stałą nazwę. Dane na tym urządzeniu zostają, dopóki sam ich nie wyczyścisz w przeglądarce.</p>
+<h2 id="pl-konto">Usuń konto</h2>
+<ol><li>Otwórz grę na urządzeniu, na którym grasz (w przeglądarce albo w aplikacji) – przycisk poniżej otwiera od razu ekran kodu gracza.</li><li>Na ekranie „Mój kod gracza” wybierz „Usuń moje dane” i potwierdź.</li><li>Grasz na innym urządzeniu? Na ekranie kodu gracza wpisz swój kod („Przywróć”), a potem wybierz „Usuń moje dane”.</li></ol>
+<p><a class="btn" href="./#konto">Otwórz ekran kodu gracza</a></p>
+<p class="contact">Pytania: zgłoszenie w repozytorium github.com/suwalzky/onjon.</p>
+</section>
+<section id="en" lang="en">
+<h1>Onjon privacy policy</h1>
+<p class="lead">Onjon is a free fairy-tale card game in the browser and as an app. It has no ads, no purchases and no password accounts. Below is everything the game keeps, where, and how to remove it.</p>
+<h2>On this device</h2>
+<p>The game keeps your name, settings, statistics, badges, progress and player code in the browser. We use no cookies.</p>
+<h2>On the server</h2>
+<p>Under your player code the server keeps a copy of your name, badges, statistics and progress. A one-way friend code is made from it – your player code itself is never shown to anyone. If you reserve a permanent name, other players see it, and the ranking also shows your points and games.</p>
+<h2>Online games</h2>
+<p>The referee server knows the running game (hands and decks) to keep it fair. After a game it only records the result for the ranking. In the fallback mode (no server) your opponent can see your IP address.</p>
+<h2>Statistics</h2>
+<p>We count visits, kinds of games and game errors anonymously. We never send player names or the player code.</p>
+<h2>Removing data</h2>
+<p>„Delete my data” on the player code screen removes the server copy, your OnionCoins with their history and bought items, your ranking entry and your place on friends' lists, and frees the permanent name. Data on this device stays until you clear it in the browser.</p>
+<h2 id="en-konto">Delete your account</h2>
+<ol><li>Open the game on the device you play on (in the browser or the app) – the button below opens the player code screen straight away.</li><li>On the “My player code” screen choose “Delete my data” and confirm.</li><li>Playing on another device? On the player code screen enter your code (“Restore”), then choose “Delete my data”.</li></ol>
+<p><a class="btn" href="./#konto">Open the player code screen</a></p>
+<p class="contact">Questions: open an issue in the repository github.com/suwalzky/onjon.</p>
+</section>
+</main>
+</body>
+</html>
