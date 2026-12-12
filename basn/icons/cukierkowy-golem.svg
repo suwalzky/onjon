@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" data-icon="Cukierkowy Golem" data-icon-style="ink" role="img" aria-label="Cukierkowy Golem">
+  <g stroke="#35271c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 18-2 4h6l1-4 1 4h6l-2-4Z" fill="#ef9fb8"/>
+    <path d="m7 13-4-1-2 4 2 3 4-2m10-4 4-1 2 4-2 3-4-2" fill="#ef9fb8"/>
+    <path d="m7 11 5-1 5 1 2 7-7 2-7-2Z" fill="#ffffff"/>
+    <path d="m7 11 3 1-2 6-3-1Zm6 0 3 .5 2 6-3 1Z" fill="#ef9fb8" stroke="none"/>
+    <path d="m7 5 2-3 3 1 3-1 2 3-1 5-4 2-4-2Z" fill="#ef9fb8"/>
+    <path d="m8 5 3 1 2-2 3 1-1 3-3-1-3 1Z" fill="#ffffff" stroke="none"/>
+    <path d="M10 7.5h.2m3.6 0h.2m-3 2h2" fill="none" stroke-width="1.1"/>
+    <path d="m4 13-1 4m16-3 2 3M8 20l-.5 2m9-2 .5 2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+    <path d="m12 16 1 3" fill="none"/>
+    <path d="M12 11a3 3 0 1 0 0 6 3 3 0 1 0 0-6Z" fill="#ffffff"/>
+    <path d="M10 13q2-2 3 .5t-2 1.5q-1-1 .5-1.5" fill="none" stroke="#d88fa9" stroke-width="1.2"/>
+    <path d="m6 11 2 1-1 2-2-1Z" fill="#789c81"/>
+  </g>
+</svg>

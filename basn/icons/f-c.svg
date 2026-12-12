@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" data-icon="Zamek" data-icon-style="ink" role="img" aria-label="Zamek">
+  <g stroke="#35271c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 8V2h8l-2 2 2 2h-8" fill="#dc3c39"/>
+    <path d="M5 8h3v3h3V8h3v3h3V8h3v6l-2 2v6H6v-6l-1-2Z" fill="#cfd8d6"/>
+    <path d="M16 14h4l-2 2v6h-3Z" fill="#8c989f" stroke="none"/>
+    <path d="M10 22v-4a2 2 0 0 1 4 0v4Z" fill="#596675"/>
+    <path d="M6 14h5m5 0h4M7 18h1m8 0h2M4 22h17" fill="none" stroke-width="1.1"/>
+  </g>
+</svg>

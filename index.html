@@ -14,28 +14,18 @@
     <meta property="og:site_name" content="Onjon" />
     <meta property="og:title" content="Onjon – bagienny pojedynek" />
     <meta property="og:description" content="Bagienny pojedynek. Baśniowe zasady. Ograna strategia." />
-    <meta property="og:url" content="https://suwalzky.github.io/onjon/" />
-    <meta property="og:image" content="https://suwalzky.github.io/onjon/icon-512.png" />
+    <meta property="og:url" content="https://onjon.app/" />
+    <meta property="og:image" content="https://onjon.app/icon-512.png" />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <!-- Pixelify Sans (classic look) and JetBrains Mono (room codes): loaded without blocking the first paint. -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=JetBrains+Mono:wght@800&display=swap"
-      media="print"
-      onload="this.media = 'all'"
-    />
-    <noscript
-      ><link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=JetBrains+Mono:wght@800&display=swap"
-    /></noscript>
-    <script type="module" crossorigin src="./assets/index-C9g-Ndc5.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DCKmOwcL.css">
+    <!-- Pixelify Sans and JetBrains Mono (Google Fonts) only in the classic look: vite.config.ts, classicCss. -->
+    <script type="module" crossorigin src="./assets/index-B5ycUfut.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Ct69VbA2.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-D4LrzEeM.css">
     <link rel="preload" href="./basn/fonts/alegreya-400.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="preload" href="./basn/fonts/alegreya-700.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="preload" href="./basn/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin="">
@@ -133,7 +123,10 @@
         </div>
         <p id="sts" hidden></p>
       </div>
-      <p id="cpy" data-nopd><button type="button" id="ver"></button> · © 2026 suwalzky</p>
+      <p id="cpy" data-nopd>
+        <button type="button" id="ver"></button><span class="cpy-sep"> · </span
+        ><span class="cpy-c">© 2026 <span class="cpy-o">suwalzky</span></span>
+      </p>
     </div>
     <div id="gy" hidden>
       <h1 id="gt"></h1>
@@ -158,6 +151,6 @@
         </div>
       </div>
     </div>
-    <div id="tip" role="status"></div>
+    <div id="tip" role="status"></div>
   </body>
 </html>
