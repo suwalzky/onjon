@@ -1,6 +1,6 @@
 /*! © 2026 suwalzky. Wszelkie prawa zastrzeżone. All rights reserved. */
-const V='onjon-beta-11ee27bf';const MINE=k=>k.startsWith('onjon-beta-');
-const CORE=["./","./assets/account-COHg3ZSa.js","./assets/builder-CnNBzrdn.js","./assets/builder-XiFKEEcG.css","./assets/decks-B2RJ1XDE.js","./assets/en-BAA15lU3.js","./assets/expedition-CTlSSNTH.js","./assets/index-BPRy8HFV.js","./assets/index-ZmcYLB_P.css","./assets/info-BWP27jV5.js","./assets/onlineGame-D1aWQe_T.js","./assets/qr-CfmC_erU.js","./assets/releaseNotes-B9yo55wz.js","./assets/rolldown-runtime-Ct69VbA2.js","./assets/settings-BQKCF8-9.js","./assets/shop-D64wvXr4.js","./assets/ui-C8BW4cDI.css","./assets/ui-DnTreBF4.js","./assets/wallet-B2E3WmbN.js","./manifest.webmanifest","./icon-192.png","./favicon-32.png"];
+const V='onjon-beta-ba7f0dfa';const MINE=k=>k.startsWith('onjon-beta-');
+const CORE=["./","./assets/account-CqvORCMD.js","./assets/builder-XiFKEEcG.css","./assets/builder-jhm05bcv.js","./assets/decks-BpaGbczv.js","./assets/en-DY1yGf23.js","./assets/expedition-DnO0GvIy.js","./assets/index-B5abD7Pj.js","./assets/index-ZmcYLB_P.css","./assets/info-CSwQHHi7.js","./assets/onlineGame-DLqThLq6.js","./assets/qr-CfmC_erU.js","./assets/releaseNotes-CgVbXQxN.js","./assets/rolldown-runtime-Ct69VbA2.js","./assets/settings-BB_-yURR.js","./assets/shop-CilLN18Z.js","./assets/ui-C8BW4cDI.css","./assets/ui-DrDvbSh2.js","./assets/wallet-KajD0C81.js","./manifest.webmanifest","./icon-192.png","./favicon-32.png"];
 // Grafiki i fonty nowego wyglądu (basn/): własna pamięć A. BC – w instalacji (bez nich instalacja się nie kończy),
 // BW – w tle po aktywacji i przy każdym starcie z siecią (komunikat 'warm' ze strony), brakujące pliki dociągane od nowa.
 // BK – sceny Kampanii: dopiero po komunikacie 'warm-campaign' (otwarcie mapy); zapisane przechodzą do nowej pamięci przy aktualizacji.
@@ -55,8 +55,10 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  if(u.origin!==location.origin&&!['font','style','image','script'].includes(r.destination))return;
  // The beta in beta/ has its own service worker, and wiki/ is a plain site: never cache their pages as the main game.
  if(['beta/','wiki/'].some(d=>u.pathname.startsWith(new URL(d,self.registration.scope).pathname)))return;
- // Without network: the page saved by the last navigation, or the one from the install ('./') on the first offline start.
- if(u.origin===location.origin&&r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put('./index.html',cp));return res}).catch(()=>caches.match('./index.html',{ignoreVary:true}).then(h=>h||caches.match('./',{ignoreVary:true}))));return}
+ // Without network: the game's page saved by its last navigation, or the one from the install ('./') on the first offline start.
+ // Another page here (privacy.html) is kept under its own address, never as the game; without a copy of it the game opens.
+ if(u.origin===location.origin&&r.mode==='navigate'){const S=new URL('./',self.registration.scope).pathname,K=u.pathname===S||u.pathname===S+'index.html'?'./index.html':u.origin+u.pathname,m=k=>caches.match(k,{ignoreVary:true});
+  e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(K,cp))}return res}).catch(()=>m(K).then(h=>h||m('./index.html')).then(h=>h||m('./'))));return}
  if(u.origin===location.origin&&/\.(mp3|webm)$/.test(u.pathname)){music(e,r,u);return}
  // ignoreVary: files are the same for every request (a server answering "Vary: Origin" would miss module scripts and fonts, asked with an Origin).
  e.respondWith(caches.match(r,{ignoreVary:true}).then(hit=>hit||fetch(r,u.pathname.startsWith(BP)?{cache:'no-cache'}:undefined).then(res=>{if(res.ok||res.type==='opaque'){const cp=res.clone();caches.open(u.pathname.startsWith(BP)?A:V).then(c=>c.put(r,cp))}return res})))});
