@@ -36,6 +36,6 @@ Grę można też zainstalować jak aplikację (wybierz „Do ekranu początkoweg
 
 ---
 
-© 2026 suwalzky. Wszelkie prawa zastrzeżone. All rights reserved.
+© 2026 SSdev. Wszelkie prawa zastrzeżone. All rights reserved.
 
 This repository contains only the published build of the game. See LICENSE.txt. / To repozytorium zawiera tylko opublikowaną wersję gry. Zobacz LICENSE.txt.

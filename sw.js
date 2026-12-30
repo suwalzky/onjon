@@ -1,6 +1,6 @@
-/*! © 2026 suwalzky. Wszelkie prawa zastrzeżone. All rights reserved. */
-const V='onjon-f294cc49';const MINE=k=>k.startsWith('onjon-')&&!k.startsWith('onjon-beta-');
-const CORE=["./","./assets/account-CBpm-S4T.js","./assets/builder-B3RMCLDG.css","./assets/builder-Ci1zMfZT.js","./assets/decks-ByZJL8XG.js","./assets/en-FlopKDZR.js","./assets/expedition-CzLdwzPw.js","./assets/index-BJeHrlpO.css","./assets/index-DYwutaxH.js","./assets/info-DsRMOSES.js","./assets/onlineGame-D_kHAWGF.js","./assets/qr-CfmC_erU.js","./assets/releaseNotes-DpusTuxX.js","./assets/rolldown-runtime-Ct69VbA2.js","./assets/settings-BFjLXQ15.js","./assets/shop-B1JVbsKx.js","./assets/ui-C8BW4cDI.css","./assets/ui-DM_MSGZ9.js","./assets/wallet-BYYvVd2i.js","./manifest.webmanifest","./icon-192.png","./favicon-32.png"];
+/*! © 2026 SSdev. Wszelkie prawa zastrzeżone. All rights reserved. */
+const V='onjon-c9648ce0';const MINE=k=>k.startsWith('onjon-')&&!k.startsWith('onjon-beta-');
+const CORE=["./","./assets/account-ChZXb3Nt.js","./assets/builder-B1AmlfPx.js","./assets/builder-B3RMCLDG.css","./assets/decks-CQwuHKgF.js","./assets/en-CU_j45l6.js","./assets/expedition-Dl8ym0Nu.js","./assets/index-BJeHrlpO.css","./assets/index-D7UapVfr.js","./assets/info-D9SStLq0.js","./assets/onlineGame-D5cDKkCe.js","./assets/qr-BUIxnnSD.js","./assets/releaseNotes-GkN0JGWt.js","./assets/rolldown-runtime-DnO4gZu1.js","./assets/settings-CeHYx5dm.js","./assets/shop-DHMgm-gK.js","./assets/ui-B3SJeIKH.js","./assets/ui-C8BW4cDI.css","./assets/wallet-DANe5LqE.js","./manifest.webmanifest","./icon-192.png","./favicon-32.png"];
 // Grafiki i fonty nowego wyglądu (basn/): własna pamięć A. BC – w instalacji (bez nich instalacja się nie kończy),
 // BW – w tle po aktywacji i przy każdym starcie z siecią (komunikat 'warm' ze strony), brakujące pliki dociągane od nowa.
 // BK – sceny Kampanii: dopiero po komunikacie 'warm-campaign' (otwarcie mapy); zapisane przechodzą do nowej pamięci przy aktualizacji.
